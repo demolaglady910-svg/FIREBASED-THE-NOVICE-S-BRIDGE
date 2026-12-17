@@ -1,0 +1,43 @@
+THE NOVICE'S BRIDGE - Firebase setup (shared online data)
+
+A. Create the Firebase project
+1. Go to https://console.firebase.google.com and sign in with a Google account.
+2. Click "Create a project" (or "Add project"), name it  novices-bridge , continue. Google Analytics can be turned off.
+3. Left menu: Build > Firestore Database > "Create database".
+   - Location: asia-south1 (Mumbai) is closest to Chennai.
+   - Choose "Start in test mode" > Create.
+
+B. Set the rules (so the app can read and write)
+1. Firestore Database > "Rules" tab.
+2. Delete everything there and paste:
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
+
+3. Click "Publish".
+
+C. Get your config
+1. Click the gear icon (top left) > Project settings.
+2. Scroll to "Your apps" > click the web icon  </>  > nickname: novices-bridge-web > Register app.
+3. Copy the values inside  const firebaseConfig = { ... }
+
+D. Paste into the app
+1. Open index.html in VS Code.
+2. Near the top find:  window.FIREBASE_CONFIG={ apiKey:"PASTE_API_KEY", ... }
+3. Replace each PASTE_... text with your value (keep the quotes). Save.
+
+E. Test, then upload
+1. Open index.html with Live Server. The home screen should say "Shared online data (Firebase)."
+2. Create an account on one browser, log in as admin in another browser or phone: you will see it.
+3. Upload index.html to GitHub (replace the old file) and use your GitHub Pages link.
+
+Notes
+- Every sign-up, project, hire, chat message, score and complaint is saved as its own record online, so nothing is overwritten.
+- Demo security only: anyone who knows the site can read the data, and passwords are stored as plain text.
+- If Firebase cannot be reached, the app switches to "this device only" mode and shows a message.

@@ -1,0 +1,55 @@
+THE NOVICE'S BRIDGE - run it as an app from VS Code (Windows)
+
+FILES IN THIS FOLDER (keep them all together)
+  index.html            the app
+  manifest.webmanifest  makes it installable as an app
+  service-worker.js     lets the browser keep a copy of the app
+  icon-192.png, icon-512.png   app icon
+  FIREBASE-SETUP.txt    how to connect the online database
+  .vscode\launch.json and tasks.json   make the F5 button work
+  (.vscode is a hidden-style folder. Keep it inside this folder.)
+
+STEP 1 - One-time setup
+  a) Install Python from python.org. Tick "Add Python to PATH" and keep the "py launcher" option.
+     Check: open a terminal and type   py --version   (it should show a version number).
+  b) Install VS Code. Install the extension "Live Server" only if you want Option B below.
+
+STEP 2 - Connect Firebase (so all details are saved online)
+  Follow FIREBASE-SETUP.txt. In the end, index.html must have your own six values
+  in place of the PASTE_... words (search for  PASTE_API_KEY  to find them).
+  If you skip this, the app still works, but data stays only on that device.
+
+STEP 3 - Open the folder in VS Code
+  File > Open Folder > choose this folder.
+
+STEP 4 - Run it (choose ONE)
+  Option A (F5 button):
+    Press F5, choose "Launch Chrome" or "Launch Edge".
+    VS Code starts a small server and opens  http://127.0.0.1:5501/index.html
+  Option B (Live Server):
+    Right-click index.html > "Open with Live Server".
+  Option C (terminal):
+    Open Terminal in VS Code and type:   py -m http.server 5501
+    Then open  http://127.0.0.1:5501/index.html  in Chrome or Edge.
+    Press Ctrl+C in the terminal to stop it.
+
+STEP 5 - How to know the database is connected
+  Check index.html: every PASTE_... value in window.FIREBASE_CONFIG must be replaced with your Firebase value.
+  If any PASTE_... value remains, the app saves data only in the current browser on this device.
+
+STEP 6 - Install it on your desktop or laptop
+  Open the app URL in Chrome. If Chrome shows its install icon at the right side of the address bar, click it.
+  If the icon is not shown, use Chrome's menu > Save and share > Install page as app.
+  In Edge, use ... > Apps > Install this site as an app. The installed app will be available from Start.
+  This installs the web app; it does not download a separate .exe file.
+
+IF YOU CHANGE index.html LATER
+  Save it (Ctrl+S) and refresh the browser with Ctrl+Shift+R.
+  If the old version still shows: press F12 > Application > Service Workers > Unregister, then refresh.
+
+PUT IT ON GITHUB PAGES (so it also opens on phones)
+  Upload these 5 files to the repository: index.html, manifest.webmanifest,
+  service-worker.js, icon-192.png, icon-512.png. (.vscode is not needed there.)
+
+Admin login: user name ADMIN910 , password Admin910@112
+Freelancers and clients create their own accounts (they must tick the Terms and Conditions box).

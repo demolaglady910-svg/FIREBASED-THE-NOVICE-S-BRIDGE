@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:5501/index.html",
+      "webRoot": "${}",
+      "preLaunchTask": "Start Novice's Bridge server"
+    },
+    {
+      "name": "Launch Edge",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://127.0.0.1:5501/index.html",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Start Novice's Bridge server"
+    }
+  ]
+}
